@@ -17,7 +17,7 @@ function appRoot(from: string): string {
 }
 
 const root = appRoot(dirname(fileURLToPath(import.meta.url)));
-const port = portFrom(process.argv.slice(2), process.env, { envVar: "ACCES_PORT", fallback: 9040, name: "acces" });
+const port = portFrom(process.argv.slice(2), process.env, { envVar: "ACCES_PORT", fallback: 9150, name: "acces" });
 privateData(root); // data/ closed to the other accounts
 startServer({ fetch: surface(root, port).fetch, port }, () => {
   console.log(`acces: http://127.0.0.1:${port}/`);
