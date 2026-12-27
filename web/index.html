@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accès</title>
+<meta name="theme-color" content="#2f5d8a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<script src="/ui/look.js" data-look="acces"></script>
+<link rel="stylesheet" href="/ui/tokens.css">
+<link rel="stylesheet" href="/ui/base.css">
+<link rel="stylesheet" href="/ui/motion.css">
+<link rel="stylesheet" href="/look.css">
+<style>
+body{padding-block:var(--ui-space-6)}
+section{margin-block:var(--ui-space-5)}
+#list{list-style:none;margin:var(--ui-space-5) 0;padding:0;display:grid;gap:var(--ui-space-4)}
+.access{border-inline-start:4px solid var(--ui-line)}
+.access[data-state="expired"]{border-inline-start-color:var(--ui-critical)}
+.access[data-state="soon"]{border-inline-start-color:var(--ui-serious)}
+.access[data-state="unknown"],.access[data-state="endless"]{border-inline-start-color:var(--ui-warn)}
+.access[data-state="ok"],.access[data-state="auto"]{border-inline-start-color:var(--ui-good)}
+.access-head{display:flex;flex-wrap:wrap;gap:var(--ui-space-2);align-items:center;justify-content:space-between}
+.access-head h2{margin:0;font-size:1.1rem;overflow-wrap:anywhere}
+.access dl{display:grid;grid-template-columns:max-content 1fr;gap:var(--ui-space-1) var(--ui-space-4);margin:var(--ui-space-3) 0}
+.access dt{color:var(--ui-mute)}
+.access dd{margin:0;overflow-wrap:anywhere}
+.doors{display:flex;flex-wrap:wrap;gap:var(--ui-space-4);margin:0}
+.doors a{display:inline-flex;align-items:center;min-height:var(--ui-target)}
+</style>
+</head>
+<body class="wrap">
+<h1>Accès</h1>
+<p id="summary" role="status">Lecture de la liste…</p>
+<ul id="list" aria-label="Les accès, le plus urgent d'abord"></ul>
+<p class="mute">Cette page montre qui ouvre quoi et jusqu'à quand. Elle ne contient aucun jeton ni mot de passe : n'en écris jamais dans la liste, même dans une description. Les autres comptes de cet ordinateur peuvent la lire tant qu'elle est ouverte.</p>
+<section id="look" aria-label="Apparence"></section>
+<script src="/ui/hubui.js"></script>
+<script src="/ui/status.js"></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>

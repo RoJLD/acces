@@ -1,0 +1,14 @@
+{
+  "kit_version": "0.72.4",
+  "kit_commit": "52e73b49c8c8653a11102c26d0c55b05229cfd18",
+  "app": "acces",
+  "files": "installed",
+  "template": "web",
+  "bucket": "data/bucket",
+  "pieces": ["install", "ui", "web", "launch", "pwa", "alone"],
+  "declined": [
+    "bus/", "devkit/", "migrations/", "ui/vendor/", "push.json", "src/node/push-keys.ts", "tools/run-claude.ps1",
+    "tests/alerts.test.ts", "tests/migrations.test.ts", "tests/push.test.ts"
+  ],
+  "alone": { "port": 9040, "name": "Accès", "store": "data/app.db" }
+}

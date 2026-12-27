@@ -1,0 +1,6 @@
+{
+  "name": "acces-ci",
+  "private": true,
+  "description": "The test runner of the public CI, its whole tree locked (package-lock.json). The app does not use it.",
+  "devDependencies": { "vitest": "5.1.2" }
+}

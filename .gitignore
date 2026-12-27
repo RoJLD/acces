@@ -1,0 +1,40 @@
+# the app's data, and what is built or installed again: never in git
+data/
+*.local.json
+__pycache__/
+.venv/
+node_modules/
+dist/
+.wrangler/
+reports/
+coverage/
+.dev.vars
+
+# >>> hub kit: installed from the hub, never committed (hub.ps1 new -Installed and adopt write this block)
+/.github/dependabot.yml
+/boundary.yaml
+/eslint.config.js
+/install.ps1
+/package.json
+/pnpm-lock.yaml
+/pnpm-workspace.yaml
+/src/health.ts
+/tests/health.test.ts
+/tests/kit-copy.test.ts
+/tests/personal.test.ts
+/tests/portable.test.ts
+/tests/pwa.test.ts
+/tools/
+/tsconfig.json
+/ui/
+/vendor/
+/vitest.config.ts
+/web/look.css
+/web/look.json
+/web/manifest.webmanifest
+/web/offline.html
+/web/sw.js
+# <<< hub kit
+
+# Drawn at the installation
+/web/icons/
