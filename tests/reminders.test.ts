@@ -114,6 +114,7 @@ describe("the desktop's own notification", () => {
   });
   it("runs the system's own program, by its whole path", () => {
     expect(callFor("win32", "a", "b", "D:\\Windows")?.program).toBe("D:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe");
+    for (const windows of ["", "Windows", "\\\\server\\share", "..\\x"]) expect(callFor("win32", "a", "b", windows)).toBeNull();
     expect(callFor("linux", "a", "b")?.program).toBe("/usr/bin/notify-send");
   });
   it("says where there is none", () => {

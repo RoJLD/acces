@@ -15,7 +15,8 @@ it("the app has these files, and takes these two pieces of the kit's server", ()
   expect(files).toEqual(["access.ts", "app.ts", "cards.ts", "import-cards.ts", "list-file.ts", "node/server.ts", "notify.ts", "remind.ts",
     "reminders.ts", "surface.ts"]);
   // One file runs another program, the reminders are a command of their own, and the server never reaches either.
-  expect(all(/["'](node:child_process|node:net|node:http|node:https)["']/g)).toEqual(["notify.ts: node:child_process"]);
+  expect(all(/["']((?:node:)?(?:child_process|cluster|worker_threads|vm|net|tls|dgram|dns|http|https|http2|inspector)(?:\/[a-z]+)?)["']/g)).toEqual(["notify.ts: node:child_process"]);
+  expect(all(/\b((?:import|require|eval|createRequire|getBuiltinModule|WebSocket|EventSource)\s*\()/g)).toEqual([]);
   expect(all(/["']\.\.?\/((?:notify|remind|reminders)\.ts)["']/g)).toEqual(["remind.ts: notify.ts", "remind.ts: reminders.ts"]);
   expect(all(/\b(fetch\()/g)).toEqual([]);
   expect(all(/["'](@hub\/[^"']+)["']/g)).toEqual([

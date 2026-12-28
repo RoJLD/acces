@@ -32,6 +32,10 @@ public CI too; `tests/surface.test.ts` asks the real server, where the kit is.
 desktop's notification: its script is fixed, and the texts are given beside it, never inside. A notification holds numbers and no
 name. Nothing leaves the computer.
 
+It keeps a second file beside the list, `data/reminders.json`: the names of the accesses and their last days, to say each
+reminder once. It is as private as the list, out of git and written the same way. Schedule the `--notify` form only: the
+other prints the names, which a scheduler may keep.
+
 ## Known limits
 
 - **Every account of the computer can read the list while the app runs.** The file is closed to the others, but a local
