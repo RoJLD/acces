@@ -26,6 +26,16 @@ kit's template also has notifications, a messaging robot's setting, a mailbox's,
 app takes none of them (`kit.json`, `declined`). Two tests fail if one comes back: `tests/entry.test.ts` reads the sources, in the
 public CI too; `tests/surface.test.ts` asks the real server, where the kit is.
 
+## The reminders
+
+`src/remind.ts` is a command of its own: the server does not import it. `src/notify.ts` alone runs another program, the
+desktop's notification: its script is fixed, and the texts are given beside it, never inside. A notification holds numbers and no
+name. Nothing leaves the computer.
+
+It keeps a second file beside the list, `data/reminders.json`: the names of the accesses and their last days, to say each
+reminder once. It is as private as the list, out of git and written the same way. Schedule the `--notify` form only: the
+other prints the names, which a scheduler may keep.
+
 ## Known limits
 
 - **Every account of the computer can read the list while the app runs.** The file is closed to the others, but a local
@@ -42,7 +52,7 @@ public CI too; `tests/surface.test.ts` asks the real server, where the kit is.
 ## Changing it
 
 `kit.json` names the commit of the kit that the installer fetches and runs, and `setup.mjs` runs it. A pull request that
-changes either, `src/surface.ts`, `src/node/server.ts`, `tests/entry.test.ts`, `ci/` or `.github/` is read line by line before a merge.
+changes either, `src/surface.ts`, `src/node/server.ts`, `src/notify.ts`, `tests/entry.test.ts`, `ci/` or `.github/` is read line by line before a merge.
 
 ## Supported versions
 

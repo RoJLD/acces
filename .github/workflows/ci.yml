@@ -24,5 +24,5 @@ jobs:
           persist-credentials: false
       - name: The test runner, its whole tree locked, no install script run
         run: npm ci --prefix ci --ignore-scripts --no-audit --no-fund
-      - name: The rules of the list, and what the port may answer
-        run: ci/node_modules/.bin/vitest run tests/access.test.ts tests/entry.test.ts
+      - name: The rules of the list, the reminders, and what the port may answer
+        run: ci/node_modules/.bin/vitest run tests/access.test.ts tests/reminders.test.ts tests/entry.test.ts
