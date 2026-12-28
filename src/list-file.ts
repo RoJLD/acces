@@ -18,13 +18,18 @@ export function loadList(file: string): Access[] | null {
   return readList(raw);
 }
 
-/** Written beside, then put in place: a cut in the middle leaves the one before. Its owner's alone, whatever was there. */
+/** The list written, once it passes its own rules. */
 export function saveList(file: string, list: Access[]): void {
   readList({ v: LIST_V, accesses: list });
+  savePrivate(file, { v: LIST_V, accesses: list });
+}
+
+/** Written beside, then put in place: a cut in the middle leaves the one before. Its owner's alone, whatever was there. */
+export function savePrivate(file: string, content: object): void {
   mkdirSync(dirname(file), { recursive: true, mode: 0o700 });
   const fresh = `${file}.new`;
   rmSync(fresh, { force: true }); // one left by a cut would keep its own rights
-  writeFileSync(fresh, JSON.stringify({ v: LIST_V, accesses: list }, null, 2) + "\n", { encoding: "utf8", mode: 0o600, flag: "wx" });
+  writeFileSync(fresh, JSON.stringify(content, null, 2) + "\n", { encoding: "utf8", mode: 0o600, flag: "wx" });
   chmodSync(fresh, 0o600);
   renameSync(fresh, file);
 }

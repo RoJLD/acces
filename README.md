@@ -40,6 +40,21 @@ another tool writes it; the server only reads it, at each request.
 The cards stay where they are: they are read from a local file and never copied here. `src/cards.ts` is the only file
 that knows their shape.
 
+## The reminders
+
+```powershell
+node src/remind.ts             # what is due, with the names, in your terminal
+node src/remind.ts --notify    # a notification on this computer's desktop, with the numbers only
+```
+
+- 14 days before an end, 7 days, the day before, then each week once it has ended. An end nobody wrote down is said once.
+  Days missed with the computer off are caught up in one reminder. A renewed access starts again.
+- The notification says « 2 accès à renouveler » and no name, since a locked screen may show it.
+- `data/reminders.json` remembers what was said, once the notification was shown: one that failed is tried again.
+- Nothing is turned on: run it each day with your computer's own scheduler if you want it. Windows and Linux (`notify-send`).
+
+It opens no port, takes no key and calls no service.
+
 ## What keeps a value out
 
 - A closed shape: an unknown field refuses the whole list. Half a list would hide an access.
@@ -70,14 +85,12 @@ pnpm test; pnpm typecheck; pnpm lint
 ```
 
 The rules of the list need no kit: `npm ci --prefix ci --ignore-scripts`, then
-`ci/node_modules/.bin/vitest run tests/access.test.ts tests/entry.test.ts`.
+`ci/node_modules/.bin/vitest run tests/access.test.ts tests/reminders.test.ts tests/entry.test.ts`.
 
 ## Next
 
-1. This list, read only.
-2. Reminders before an end, each way to be told turned on by its owner; what it adds to the port is read for security.
-3. An access of the owner's own, so that the other accounts of the computer get nothing. It comes before the deposit.
-4. The deposit: a hidden field that hands a value to the target machine's own vault command and forgets it. Its own
+1. An access of the owner's own, so that the other accounts of the computer get nothing. It comes before the deposit.
+2. The deposit: a hidden field that hands a value to the target machine's own vault command and forgets it. Its own
    pull request, reviewed for security by someone else before any merge.
 
 Licence: [PolyForm Noncommercial 1.0.0](LICENSE.md).
