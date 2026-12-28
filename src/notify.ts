@@ -9,7 +9,7 @@ export interface Call {
   env: Record<string, string>;
 }
 
-/** What the script answers when Windows would show nothing. */
+/** What the script answers when Windows would show nothing: a number of its own, since PowerShell answers 1 for an error. */
 export const OFF = 4;
 
 // A fixed script: the texts come through the environment and enter as text nodes, so neither is ever read as code.
@@ -22,7 +22,8 @@ $lines = $xml.GetElementsByTagName('text')
 [void]$lines.Item(1).AppendChild($xml.CreateTextNode($env:ACCES_TEXT))
 $id = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe'
 $notifier = [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($id)
-# Turned off, Windows takes the notification, shows nothing and says no error.
+# Turned off, Windows takes the notification, shows nothing and says no error. Do not disturb is not seen here: the
+# notification then goes to Windows' centre without a banner.
 if ("$($notifier.Setting)" -ne 'Enabled') { exit ${OFF} }
 $notifier.Show([Windows.UI.Notifications.ToastNotification]::new($xml))`;
 
