@@ -1,0 +1,22 @@
+# What this repository itself depends on: the public CI's test runner (ci/) and its GitHub actions. The page's and the
+# server's packages come from the kit, which is not here: they are watched and updated there.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /ci
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      test-runner:
+        patterns: ["*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]

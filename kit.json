@@ -10,5 +10,5 @@
     "bus/", "devkit/", "migrations/", "ui/vendor/", "push.json", "src/node/push-keys.ts", "tools/run-claude.ps1",
     "tests/alerts.test.ts", "tests/migrations.test.ts", "tests/push.test.ts"
   ],
-  "alone": { "port": 9040, "name": "Accès", "store": "data/app.db" }
+  "alone": { "port": 9150, "name": "Accès", "store": "data/app.db" }
 }

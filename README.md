@@ -65,7 +65,7 @@ installs only where that kit can be reached:
 ```powershell
 node setup.mjs --kit <the kit's folder or git address>            # the plan
 node setup.mjs --kit <the kit's folder or git address> --apply    # lays the kit out of git, installs, builds
-node tools/app.mjs open                                           # http://127.0.0.1:9040/
+node tools/app.mjs open                                           # http://127.0.0.1:9150/
 pnpm test; pnpm typecheck; pnpm lint
 ```
 

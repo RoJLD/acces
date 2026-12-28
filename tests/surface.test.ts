@@ -6,9 +6,9 @@ import { describe, expect, it } from "vitest";
 import { surface } from "../src/surface.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
-const server = surface(ROOT, 9040, { load: () => [] });
-const ask = async (path: string, init: RequestInit = {}, host = "127.0.0.1:9040") =>
-  (await server.request(`http://127.0.0.1:9040${path}`, { ...init, headers: { host, ...(init.headers as Record<string, string>) } })).status;
+const server = surface(ROOT, 9150, { load: () => [] });
+const ask = async (path: string, init: RequestInit = {}, host = "127.0.0.1:9150") =>
+  (await server.request(`http://127.0.0.1:9150${path}`, { ...init, headers: { host, ...(init.headers as Record<string, string>) } })).status;
 
 describe("the port", () => {
   it("answers the page, its two reads and its styles", async () => {

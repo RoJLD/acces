@@ -11,7 +11,6 @@ coverage/
 .dev.vars
 
 # >>> hub kit: installed from the hub, never committed (hub.ps1 new -Installed and adopt write this block)
-/.github/dependabot.yml
 /boundary.yaml
 /eslint.config.js
 /install.ps1
