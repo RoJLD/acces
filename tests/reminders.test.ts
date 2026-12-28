@@ -112,6 +112,10 @@ describe("the desktop's own notification", () => {
     expect(windows?.env["ACCES_TEXT"]).toBe(nasty);
     expect(callFor("linux", "Accès", "--help")?.args).toEqual(["--app-name=Accès", "--", "Accès", "--help"]);
   });
+  it("runs the system's own program, by its whole path", () => {
+    expect(callFor("win32", "a", "b", "D:\\Windows")?.program).toBe("D:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe");
+    expect(callFor("linux", "a", "b")?.program).toBe("/usr/bin/notify-send");
+  });
   it("says where there is none", () => {
     expect(notify("Accès", "x", "plan9")).toContain("pas de notification");
   });

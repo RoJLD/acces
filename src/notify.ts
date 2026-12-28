@@ -1,5 +1,6 @@
 // A notification of this computer's own desktop: Windows' and Linux's. Nothing leaves the computer, and no key is needed.
 import { spawnSync } from "node:child_process";
+import { dirname } from "node:path";
 
 /** The program, its fixed arguments, and what it is given beside them; null where there is no way known. */
 export interface Call {
@@ -19,11 +20,12 @@ $lines = $xml.GetElementsByTagName('text')
 $id = '{1AC14E77-02E7-4E5D-B744-2EB1AE5198B7}\\WindowsPowerShell\\v1.0\\powershell.exe'
 [Windows.UI.Notifications.ToastNotificationManager]::CreateToastNotifier($id).Show([Windows.UI.Notifications.ToastNotification]::new($xml))`;
 
-export function callFor(platform: string, title: string, text: string): Call | null {
+/** The program by its whole path: a bare name would first be looked for where the command runs, then in the PATH. */
+export function callFor(platform: string, title: string, text: string, windows: string = process.env["SystemRoot"] ?? "C:\\Windows"): Call | null {
   if (platform === "win32") {
-    return { program: "powershell.exe", args: ["-NoProfile", "-NonInteractive", "-Command", TOAST], env: { ACCES_TITLE: title, ACCES_TEXT: text } };
+    return { program: `${windows}\\System32\\WindowsPowerShell\\v1.0\\powershell.exe`, args: ["-NoProfile", "-NonInteractive", "-Command", TOAST], env: { ACCES_TITLE: title, ACCES_TEXT: text } };
   }
-  if (platform === "linux") return { program: "notify-send", args: ["--app-name=Accès", "--", title, text], env: {} };
+  if (platform === "linux") return { program: "/usr/bin/notify-send", args: ["--app-name=Accès", "--", title, text], env: {} };
   return null;
 }
 
@@ -31,7 +33,7 @@ export function callFor(platform: string, title: string, text: string): Call | n
 export function notify(title: string, text: string, platform: string = process.platform): string | null {
   const call = callFor(platform, title, text);
   if (!call) return "pas de notification connue sur ce système";
-  const r = spawnSync(call.program, call.args, { env: { ...process.env, ...call.env }, stdio: "ignore", timeout: 30_000, windowsHide: true });
+  const r = spawnSync(call.program, call.args, { env: { ...process.env, ...call.env }, cwd: dirname(call.program), stdio: "ignore", timeout: 30_000, windowsHide: true });
   if (r.error) return `${call.program} n'a pas pu être lancé`;
   return r.status === 0 ? null : `${call.program} a échoué`;
 }
