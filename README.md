@@ -84,8 +84,8 @@ node tools/app.mjs open           # http://127.0.0.1:9150/
 pnpm test; pnpm typecheck; pnpm lint
 ```
 
-Set up before 2026-12-29, from another address of the kit? Once: `node tools/app.mjs copy`, `node tools/app.mjs stop`, `git pull`,
-`node setup.mjs --apply`. Then `node tools/app.mjs update` works as before.
+Set up before 2026-12-29, from another address of the kit? Once: copy `data/acces.json` elsewhere (the app's own copies do not hold
+it), then `node tools/app.mjs stop`, `git pull`, `node setup.mjs --apply`. Then `node tools/app.mjs update` works as before.
 
 The rules of the list need no kit: `npm ci --prefix ci --ignore-scripts`, then
 `ci/node_modules/.bin/vitest run tests/access.test.ts tests/reminders.test.ts tests/entry.test.ts`.
