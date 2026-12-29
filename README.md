@@ -73,16 +73,19 @@ learn what exists, not how to open it. On a computer shared with people or servi
 
 ## Install it
 
-The page and the server are built on a kit that is not published: this repository holds the app's own code (`src/`,
-`web/`) and names the kit it takes (`kit.json`), never the kit's files (`.gitignore`'s block). So today the app
-installs only where that kit can be reached:
+The page and the server are built on a public kit, [app-kit](https://github.com/RoJLD/app-kit): this repository holds
+the app's own code (`src/`, `web/`) and names the kit it takes (`kit.json`), never the kit's files (`.gitignore`'s block).
+With Node 24, pnpm and git:
 
 ```powershell
-node setup.mjs --kit <the kit's folder or git address>            # the plan
-node setup.mjs --kit <the kit's folder or git address> --apply    # lays the kit out of git, installs, builds
-node tools/app.mjs open                                           # http://127.0.0.1:9150/
+node setup.mjs                    # the plan
+node setup.mjs --apply            # lays the kit out of git, installs, builds
+node tools/app.mjs open           # http://127.0.0.1:9150/
 pnpm test; pnpm typecheck; pnpm lint
 ```
+
+Set up before 2026-12-29, from another address of the kit? Once: copy `data/acces.json` elsewhere (the app's own copies do not hold
+it), then `node tools/app.mjs stop`, `git pull`, `node setup.mjs --apply`. Then `node tools/app.mjs update` works as before.
 
 The rules of the list need no kit: `npm ci --prefix ci --ignore-scripts`, then
 `ci/node_modules/.bin/vitest run tests/access.test.ts tests/reminders.test.ts tests/entry.test.ts`.
