@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { readList } from "../src/access.ts";
 import { saveList } from "../src/list-file.ts";
-import { callFor, notify } from "../src/notify.ts";
+import { callFor, notify, OFF, whyNot } from "../src/notify.ts";
 import { remind } from "../src/remind.ts";
 import { due, longText, shortText } from "../src/reminders.ts";
 
@@ -116,6 +116,15 @@ describe("the desktop's own notification", () => {
     expect(callFor("win32", "a", "b", "D:\\Windows")?.program).toBe("D:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe");
     for (const windows of ["", "Windows", "\\\\server\\share", "..\\x"]) expect(callFor("win32", "a", "b", windows)).toBeNull();
     expect(callFor("linux", "a", "b")?.program).toBe("/usr/bin/notify-send");
+  });
+  it("turned off in Windows, it is a failure that says so, never a reminder said", () => {
+    // Windows itself takes the notification without an error, so the script asks first.
+    const script = callFor("win32", "a", "b", "C:\\Windows")?.args.at(-1) ?? "";
+    expect(script.indexOf(`exit ${OFF}`)).toBeGreaterThan(0);
+    expect(script.indexOf(`exit ${OFF}`)).toBeLessThan(script.indexOf(".Show("));
+    expect(whyNot("x", OFF, false)).toContain("coupées dans Windows");
+    expect([whyNot("x", 0, false), whyNot("x", 1, false), whyNot("x", null, false), whyNot("x", null, true)])
+      .toEqual([null, "x a échoué", "x a échoué", "x n'a pas pu être lancé"]);
   });
   it("says where there is none", () => {
     expect(notify("Accès", "x", "plan9")).toContain("pas de notification");
